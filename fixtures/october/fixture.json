@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "artisan": "#!/usr/bin/env php\n<?php\n",
+    "composer.json": "{\n  \"name\": \"acme/site\",\n  \"require\": {\n    \"october/all\": \"^3.6\"\n  }\n}\n",
+    "themes/demo/layouts/default.htm": "description = \"Default\"\n==\n<body>\n  {% page %}\n</body>\n",
+    "themes/demo/pages/home.htm": "url = \"/\"\nlayout = \"default\"\n==\n<h1 class=\"hero\">October home page</h1>\n",
+    "themes/demo/partials/footer.htm": "<footer class=\"footer\">October footer text</footer>\n",
+    "themes/demo/theme.yaml": "name: Demo\n"
+  },
+  "production": {
+    "themes/demo/pages/home.htm": "url = \"/\"\n==\n<h1 class=\"hero\">October home page</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"hero\">October home page</h1><footer id=\"footer\" class=\"footer\">October footer text</footer></body>\n"
+  }
 }
