@@ -1,0 +1,97 @@
+{
+  "id": "october",
+  "name": "October CMS",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "laravel",
+    "html-tailwind"
+  ],
+  "description": "October CMS 3 themes (pages, layouts and partials in Twig).",
+  "detect": {
+    "files": [
+      "themes/*/theme.yaml",
+      "themes/*/pages/*.htm",
+      "modules/system/**"
+    ],
+    "composer": [
+      "october/all",
+      "october/rain",
+      "october/system"
+    ],
+    "requireFiles": [
+      "themes/*/theme.yaml"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "php artisan serve",
+    "url": "http://127.0.0.1:8000",
+    "timeoutSec": 90
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "themes/*/partials/**/*.htm"
+    ],
+    "exclude": [],
+    "kind": "october-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.htm",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "themes/demo/assets/css/theme.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "themes/**/*.htm",
+      "themes/**/assets/**/*.js"
+    ]
+  },
+  "promote": {
+    "routeFile": "pages/{kebab}.htm",
+    "indexFile": "pages/home.htm",
+    "componentFile": "partials/{kebab}.htm",
+    "assetDir": "assets/images/",
+    "assetUrl": "/themes/{theme}/assets/images/",
+    "fontDir": "assets/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Paths are relative to the active theme folder (themes/<name>). Write a page with url = \"/{kebab}\" and layout = \"default\" in its settings section, then the Twig markup after ==. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "modules/**",
+      "message": "October core is never edited."
+    },
+    {
+      "glob": "plugins/**",
+      "message": "Override plugin partials in the theme."
+    }
+  ],
+  "editRulesFile": "skills/october-design/SKILL.md"
+}

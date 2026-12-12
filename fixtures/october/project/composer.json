@@ -1,0 +1,6 @@
+{
+  "name": "acme/site",
+  "require": {
+    "october/all": "^3.6"
+  }
+}
